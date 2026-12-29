@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+.env*
+*.json
+!sample.json
+*.csv
+*.xlsx
+*.log
+*.txt
+!requirements.txt
+.DS_Store

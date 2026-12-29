@@ -1,0 +1,235 @@
+{
+  "content": [
+    {
+      "drvDist": 0.0,
+      "evEnergyUsage": {
+        "totalPowerConsumption": 10,
+        "motorConsumption": 0,
+        "climateConsumption": 0,
+        "electricDeviceConsumption": 10,
+        "batteryManageConsumption": 0,
+        "regenPower": 0
+      }
+    },
+    {
+      "drvDist": 0.0,
+      "evEnergyUsage": {
+        "totalPowerConsumption": 10,
+        "motorConsumption": 0,
+        "climateConsumption": 0,
+        "electricDeviceConsumption": 10,
+        "batteryManageConsumption": 0,
+        "regenPower": 0
+      }
+    },
+    {
+      "drvDist": 0.0,
+      "evEnergyUsage": {
+        "totalPowerConsumption": 10,
+        "motorConsumption": 0,
+        "climateConsumption": 0,
+        "electricDeviceConsumption": 10,
+        "batteryManageConsumption": 0,
+        "regenPower": 0
+      }
+    },
+    {
+      "drvDist": 0.0,
+      "evEnergyUsage": {
+        "totalPowerConsumption": 11,
+        "motorConsumption": 0,
+        "climateConsumption": 1,
+        "electricDeviceConsumption": 10,
+        "batteryManageConsumption": 0,
+        "regenPower": 0
+      }
+    },
+    {
+      "drvDist": 0.3,
+      "evEnergyUsage": {
+        "totalPowerConsumption": 63,
+        "motorConsumption": -8,
+        "climateConsumption": 61,
+        "electricDeviceConsumption": 10,
+        "batteryManageConsumption": 0,
+        "regenPower": 38
+      }
+    },
+    {
+      "drvDist": 0.7,
+      "evEnergyUsage": {
+        "totalPowerConsumption": 154,
+        "motorConsumption": 53,
+        "climateConsumption": 81,
+        "electricDeviceConsumption": 20,
+        "batteryManageConsumption": 0,
+        "regenPower": 92
+      }
+    },
+    {
+      "drvDist": 0.8,
+      "evEnergyUsage": {
+        "totalPowerConsumption": 99,
+        "motorConsumption": 48,
+        "climateConsumption": 21,
+        "electricDeviceConsumption": 30,
+        "batteryManageConsumption": 0,
+        "regenPower": 92
+      }
+    },
+    {
+      "drvDist": 1.3,
+      "evEnergyUsage": {
+        "totalPowerConsumption": 161,
+        "motorConsumption": 117,
+        "climateConsumption": 14,
+        "electricDeviceConsumption": 30,
+        "batteryManageConsumption": 0,
+        "regenPower": 196
+      }
+    },
+    {
+      "drvDist": 1.3,
+      "evEnergyUsage": {
+        "totalPowerConsumption": 471,
+        "motorConsumption": 102,
+        "climateConsumption": 289,
+        "electricDeviceConsumption": 80,
+        "batteryManageConsumption": 0,
+        "regenPower": 131
+      }
+    },
+    {
+      "drvDist": 1.4,
+      "evEnergyUsage": {
+        "totalPowerConsumption": 220,
+        "motorConsumption": 164,
+        "climateConsumption": 26,
+        "electricDeviceConsumption": 30,
+        "batteryManageConsumption": 0,
+        "regenPower": 58
+      }
+    },
+    {
+      "drvDist": 4.0,
+      "evEnergyUsage": {
+        "totalPowerConsumption": 627,
+        "motorConsumption": 381,
+        "climateConsumption": 136,
+        "electricDeviceConsumption": 110,
+        "batteryManageConsumption": 0,
+        "regenPower": 281
+      }
+    },
+    {
+      "drvDist": 13.7,
+      "evEnergyUsage": {
+        "totalPowerConsumption": 2171,
+        "motorConsumption": 1955,
+        "climateConsumption": 216,
+        "electricDeviceConsumption": 0,
+        "batteryManageConsumption": 0,
+        "regenPower": 1410
+      }
+    },
+    {
+      "drvDist": 14.6,
+      "evEnergyUsage": {
+        "totalPowerConsumption": 2671,
+        "motorConsumption": 2250,
+        "climateConsumption": 311,
+        "electricDeviceConsumption": 110,
+        "batteryManageConsumption": 0,
+        "regenPower": 880
+      }
+    },
+    {
+      "drvDist": 230.0,
+      "evEnergyUsage": {
+        "totalPowerConsumption": 34433,
+        "motorConsumption": 32767,
+        "climateConsumption": 1046,
+        "electricDeviceConsumption": 620,
+        "batteryManageConsumption": 0,
+        "regenPower": 8018
+      }
+    },
+    {
+      "drvDist": 230.6,
+      "evEnergyUsage": {
+        "totalPowerConsumption": 33302,
+        "motorConsumption": 32767,
+        "climateConsumption": 535,
+        "electricDeviceConsumption": 0,
+        "batteryManageConsumption": 0,
+        "regenPower": 5835
+      }
+    },
+    {
+      "drvDist": 245.1,
+      "evEnergyUsage": {
+        "totalPowerConsumption": 33737,
+        "motorConsumption": 32767,
+        "climateConsumption": 380,
+        "electricDeviceConsumption": 590,
+        "batteryManageConsumption": 0,
+        "regenPower": 5627
+      }
+    },
+    {
+      "drvDist": 246.5,
+      "evEnergyUsage": {
+        "totalPowerConsumption": 33809,
+        "motorConsumption": 32767,
+        "climateConsumption": 465,
+        "electricDeviceConsumption": 520,
+        "batteryManageConsumption": 57,
+        "regenPower": 5866
+      }
+    },
+    {
+      "drvDist": 246.9,
+      "evEnergyUsage": {
+        "totalPowerConsumption": 34843,
+        "motorConsumption": 32767,
+        "climateConsumption": 1165,
+        "electricDeviceConsumption": 810,
+        "batteryManageConsumption": 101,
+        "regenPower": 9967
+      }
+    },
+    {
+      "drvDist": 247.6,
+      "evEnergyUsage": {
+        "totalPowerConsumption": 35439,
+        "motorConsumption": 32767,
+        "climateConsumption": 1822,
+        "electricDeviceConsumption": 850,
+        "batteryManageConsumption": 0,
+        "regenPower": 7517
+      }
+    },
+    {
+      "drvDist": 286.4,
+      "evEnergyUsage": {
+        "totalPowerConsumption": 34985,
+        "motorConsumption": 32767,
+        "climateConsumption": 1455,
+        "electricDeviceConsumption": 690,
+        "batteryManageConsumption": 73,
+        "regenPower": 3160
+      }
+    },
+    {
+      "drvDist": 289.2,
+      "evEnergyUsage": {
+        "totalPowerConsumption": 34031,
+        "motorConsumption": 32767,
+        "climateConsumption": 634,
+        "electricDeviceConsumption": 630,
+        "batteryManageConsumption": 0,
+        "regenPower": 8077
+      }
+    }
+  ]
+}

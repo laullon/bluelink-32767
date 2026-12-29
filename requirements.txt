@@ -1,0 +1,2 @@
+# Optional. Offline analysis only needs the Python standard library.
+hyundai-kia-connect-api==5.12.1
