@@ -62,6 +62,12 @@ The reported total is about 45% below this estimate. The driver recalled the per
 
 We ask Hyundai to compare the original counter with the history before and after motor energy exceeds 32,767 Wh within a single trip, confirm the units and treatment of regeneration, and check whether historical totals can be recalculated. A motor value above 32767 on another vehicle or software version would help establish the scope.
 
+## Privacy and credentials
+
+- **Offline.** When you use the included sample or `--json`, the script asks for no credentials and sends no data anywhere.
+- **With Bluelink (`--date`).** The script prompts you in the terminal for your Bluelink username (email address) and password. Your password stays hidden as you type. The client sends your credentials to Hyundai to sign in, then retrieves your vehicles and trip history for the selected date.
+- **Your results stay on your computer.** The script displays the analysis in the terminal. It does not save your username, password, session tokens or Hyundai responses to disk. It does not send credentials, vehicle data or results to the project author, GitHub or any other third party.
+
 ## Try your own data
 
 **Local file.** Run `python3 check.py --json /path/to/data.json`. Use the [sample.json](sample.json) format or a response with `data.content`. Each record requires `drvDist` in km and all six integer Wh fields under `evEnergyUsage`. Signed values are supported. The script preserves values above 32767. The Excel export lacks the breakdown required for this test.
@@ -74,7 +80,7 @@ python3 -m venv .venv
 .venv/bin/python check.py --date YYYY-MM-DD
 ```
 
-The client prompts for email and password in the terminal, signs in and reads the vehicles and history stored by Hyundai. If several vehicles are listed, select the corresponding number. The script skips push registration, sends no vehicle commands and saves no passwords or responses. Access depends on the account and on internal interfaces that can change. A failed lookup or an empty day leaves the test inconclusive.
+If several vehicles are listed, select the corresponding number. The script skips push registration and sends no vehicle commands. Access depends on the account and on internal interfaces that can change. A failed lookup or an empty day leaves the test inconclusive.
 
 **Tests.** Run `python3 -m unittest -v`. The analyzer exits with 0 when all sums match, 1 for a mismatch and 2 for missing data or read errors. The asterisk flags an exact match with 32767 regardless of exit status.
 

@@ -62,6 +62,12 @@ El total registrado queda alrededor de un 45 % por debajo de esa estimación. Lo
 
 Pedimos a Hyundai que compare el contador original y el historial antes y después de superar los 32 767 Wh de motor en un único trayecto, confirme las unidades y el tratamiento de la regeneración, y compruebe si se pueden recalcular los totales históricos. Un valor de motor superior a 32767 en otro vehículo o versión ayudaría a delimitar el alcance.
 
+## Privacidad y credenciales
+
+- **Sin conexión.** Con la muestra incluida o con `--json`, el script no pide credenciales ni envía datos a ningún sitio.
+- **Con Bluelink (`--date`).** El script te pedirá en el terminal tu usuario de Bluelink (correo electrónico) y tu contraseña. La contraseña no se muestra mientras la escribes. El cliente envía tus credenciales a Hyundai para iniciar sesión y consulta tus vehículos y el historial de la fecha elegida.
+- **Tus resultados se quedan en tu equipo.** El script muestra el análisis en el terminal. No guarda en disco tu usuario, contraseña, tokens de sesión ni las respuestas de Hyundai. Tampoco envía credenciales, datos del coche ni resultados al autor del proyecto, a GitHub ni a otros terceros.
+
 ## Probar con tus datos
 
 **Archivo local.** Ejecuta `python3 check.py --json /ruta/datos.json`. Usa la estructura de [sample.json](sample.json) o una respuesta con `data.content`. Cada registro necesita `drvDist` en km y los seis enteros en Wh de `evEnergyUsage`. Se admiten valores negativos. El script conserva los valores superiores a 32767. El Excel carece del desglose necesario para esta prueba.
@@ -74,7 +80,7 @@ python3 -m venv .venv
 .venv/bin/python check.py --date AAAA-MM-DD
 ```
 
-El cliente solicita el correo y la contraseña en el terminal, inicia sesión y consulta los vehículos y el historial almacenado en Hyundai. Si hay varios coches, elige el número correspondiente. El script omite el registro de notificaciones, no envía órdenes al coche y no guarda contraseñas ni respuestas. El acceso depende de la cuenta y de interfaces internas que pueden cambiar. Un error de acceso o un día vacío dejan la prueba sin resultado.
+Si hay varios coches, elige el número correspondiente. El script omite el registro de notificaciones y no envía órdenes al coche. El acceso depende de la cuenta y de interfaces internas que pueden cambiar. Un error de acceso o un día vacío dejan la prueba sin resultado.
 
 **Pruebas.** Ejecuta `python3 -m unittest -v`. El analizador devuelve 0 si las sumas cuadran, 1 si alguna difiere y 2 si falla la lectura o faltan datos. El asterisco señala la coincidencia con 32767 independientemente del código de salida.
 
