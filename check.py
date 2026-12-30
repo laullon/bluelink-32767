@@ -125,10 +125,14 @@ def main():
     parser = argparse.ArgumentParser(description="Bluelink | 32767 Wh")
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--json", type=Path, default=SAMPLE, help="Local JSON")
+    source.add_argument("--xlsx", type=Path, help="Local Bluelink Excel (.xlsx)")
     source.add_argument("--date", type=date.fromisoformat, metavar="YYYY-MM-DD",
                         help="Online / En línea (Hyundai EU)")
     args = parser.parse_args()
     try:
+        if args.xlsx:
+            from bluelink_excel import report_excel
+            return report_excel(args.xlsx)
         if args.date:
             payload = fetch(args.date)
         else:

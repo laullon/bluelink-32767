@@ -2,6 +2,12 @@
 
 **Español** · [English](README.en.md)
 
+## TL;DR
+
+- En **8 de 8 trayectos largos** de un IONIQ 5, Bluelink registró exactamente **32 767 Wh de motor**. Es el máximo de un entero con signo de 16 bits. Hyundai tendría que confirmar si hay un límite y dónde se aplica.
+- En 286,4 km, el historial implica **8,19 km/kWh**. La caída de batería sugiere **unos 4,5 km/kWh**.
+- Ejecuta `python3 check.py` para reproducir el hallazgo sin cuenta. Para comparar tus viajes sin dar tu contraseña al script, [descarga el Excel de la app](#excel). Para comprobar el valor exacto del motor necesitas el desglose de Driving Insight mediante `--date` o `--json`.
+
 En un Hyundai IONIQ 5 Long Range de 84 kWh, con un motor trasero de 168 kW (228 CV) y Bluelink Lite en España, los ocho trayectos de entre 230 y 289,2 km tienen **exactamente el mismo valor de `motorConsumption`**. El consumo total sí cambia. En un tramo de 286,4 km, ese total implica 8,19 km/kWh, mientras que la caída de batería apunta a unos 4,5 km/kWh.
 
 ## Reproducir el hallazgo
@@ -64,11 +70,39 @@ Pedimos a Hyundai que compare el contador original y el historial antes y despu�
 
 ## Privacidad y credenciales
 
-- **Sin conexión.** Con la muestra incluida o con `--json`, el script no pide credenciales ni envía datos a ningún sitio.
+- **Sin conexión.** Con la muestra incluida, `--xlsx` o `--json`, el script no pide credenciales ni envía datos a ningún sitio.
 - **Con Bluelink (`--date`).** El script te pedirá en el terminal tu usuario de Bluelink (correo electrónico) y tu contraseña. La contraseña no se muestra mientras la escribes. El cliente envía tus credenciales a Hyundai para iniciar sesión y consulta tus vehículos y el historial de la fecha elegida.
 - **Tus resultados se quedan en tu equipo.** El script muestra el análisis en el terminal. No guarda en disco tu usuario, contraseña, tokens de sesión ni las respuestas de Hyundai. Tampoco envía credenciales, datos del coche ni resultados al autor del proyecto, a GitHub ni a otros terceros.
 
-## Probar con tus datos
+<a id="excel"></a>
+
+## Descargar y analizar el Excel de la app
+
+1. Abre myHyundai (Bluelink), inicia sesión y selecciona tu coche. Busca **Mis viajes** o **Información de conducción**. Si no ves el historial, consulta las [preguntas frecuentes de Hyundai](https://notice.hyundai.com/cci_hyundai_eu/faq/683?country=ES&lang=es).
+2. Elige un periodo que incluya algún trayecto largo. Busca la opción de descargar o exportar el historial en Excel, si está disponible en tu versión. Guarda el archivo `.xlsx` en tu ordenador. Para seguir el ejemplo, llámalo `driving.xlsx` y déjalo en Descargas.
+3. Busca el tramo que quieras comparar con el cuadro del coche. Usa una sola fila del historial y la lectura del cuadro para ese mismo tramo. Evita mezclar trayectos separados por una recarga.
+
+### Sin Python
+
+En el Excel en inglés, divide `Distance(km)` entre `Energy Usage (kWh)`. Si la distancia está en E, el consumo en G y los datos empiezan en la fila 7, usa `=E7/G7` para km/kWh o `=100*G7/E7` para kWh/100 km. Aplica las fórmulas solo a filas con distancia y consumo numéricos positivos. Deja `Recuperation (kWh)` aparte para reproducir el total publicado.
+
+**Ejemplo.** La app exportó 286 km y 34,99 kWh. La división da **8,17 km/kWh**. La diferencia respecto a 8,19 se explica por el redondeo del Excel. Ese redondeo no explica la distancia hasta los 4,5 km/kWh estimados por batería.
+
+### Con el script, sin contraseña
+
+Desde el directorio del repositorio en macOS o Linux, instala el lector de Excel una vez y ejecuta el análisis.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install "openpyxl>=3.1,<4"
+.venv/bin/python check.py --xlsx "$HOME/Downloads/driving.xlsx"
+```
+
+El lector abre la hoja activa en modo de solo lectura y muestra los trayectos de mayor a menor distancia, con el número de fila para localizar cada uno. El resumen indica cuántos superan los 200 km y el intervalo de consumo total de esos viajes. Un guion indica que falta una distancia exacta o que la distancia o el consumo no son positivos. Se ha probado con la exportación en inglés y con ejemplos de cabeceras en español. Si el lector no reconoce tu formato, comprueba los nombres y las unidades de las tres columnas.
+
+**Límite del Excel.** La exportación probada no incluye `motorConsumption`. Permite detectar una discrepancia con el cuadro, pero no demostrar que el motor se haya quedado en 32 767 Wh. No subas el Excel a GitHub, ya que puede contener fechas, horas y etiquetas personales.
+
+## Comprobar el motor con Driving Insight
 
 **Archivo local.** Ejecuta `python3 check.py --json /ruta/datos.json`. Usa la estructura de [sample.json](sample.json) o una respuesta con `data.content`. Cada registro necesita `drvDist` en km y los seis enteros en Wh de `evEnergyUsage`. Se admiten valores negativos. El script conserva los valores superiores a 32767. El Excel carece del desglose necesario para esta prueba.
 
@@ -82,6 +116,6 @@ python3 -m venv .venv
 
 Si hay varios coches, elige el número correspondiente. El script omite el registro de notificaciones y no envía órdenes al coche. El acceso depende de la cuenta y de interfaces internas que pueden cambiar. Un error de acceso o un día vacío dejan la prueba sin resultado.
 
-**Pruebas.** Ejecuta `python3 -m unittest -v`. El analizador devuelve 0 si las sumas cuadran, 1 si alguna difiere y 2 si falla la lectura o faltan datos. El asterisco señala la coincidencia con 32767 independientemente del código de salida.
+**Pruebas.** Ejecuta `python3 -m unittest -v`. En el modo Excel, 0 indica que el archivo se ha leído correctamente. Con datos de motor, el analizador devuelve 0 si las sumas cuadran, 1 si alguna difiere y 2 si falla la lectura o faltan datos. El asterisco señala la coincidencia con 32767 independientemente del código de salida.
 
 Para comunicar resultados, comparte solo recuentos, modelo y valores de energía revisados. Evita publicar el JSON original, capturas de la cuenta, matrículas, VIN, ubicaciones o credenciales.
